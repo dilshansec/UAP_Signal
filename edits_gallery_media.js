@@ -105,6 +105,24 @@ const EDITS_GALLERY_MEDIA = [
     status: "UNRESOLVED",
     image: "images/gallery/images.jpg",
     description: "Low-quality surveillance imagery showing multiple unidentified aerial contacts. The original location, date, and source of the recording remain unverified."
+  },
+  {
+    id: "gal-10",
+    title: "WESTERN US EVENT — RIDGELINE LIGHTS",
+    name: "WESTERN US EVENT — RIDGELINE LIGHTS",
+    date: "2023",
+    status: "UNRESOLVED",
+    image: "images/gallery/FBI-UAP-D020_Digital-Rendering_Incident-2-5_Western-US-Event_2023.jpg",
+    description: "Digital rendering of a nighttime view from a ridge or valley, showing two figures observing a yellow-orange orb and four smaller red lights above the horizon."
+  },
+  {
+    id: "gal-11",
+    title: "WESTERN US EVENT — DESERT ROAD ORBS",
+    name: "WESTERN US EVENT — DESERT ROAD ORBS",
+    date: "2023",
+    status: "UNRESOLVED",
+    image: "images/gallery/FBI-UAP-D014_Digital-Rendering_Incident-1-1_Western-US-Event_2023.jpg",
+    description: "Digital rendering of a desert road at dusk, showing a large red-orange orb near a hill with three smaller red lights."
   }
 ];
 
