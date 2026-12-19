@@ -123,7 +123,7 @@ const INCIDENTS = [
     status: "UNRESOLVED",
     category: "UNRESOLVED",
     type: "GLOWING ORANGE ORB",
-    description: "On October 4, 1967, residents and responding RCMP officers reported seeing a roughly 60-foot object with flashing amber lights descend toward the water near Shag Harbour, Nova Scotia. A search operation found yellow foam but no aircraft wreckage. The Canadian military later documented an underwater search that failed to identify the object. Later accounts claim it travelled underwater toward Shelburne, where a further search was conducted, but that journey and the story that it later surfaced and flew away have not been independently established. Canadian authorities recorded the case as unidentified; no definitive explanation has been confirmed.",
+    description: "On October 4, 1967, residents and responding RCMP officers reported seeing a roughly 60-foot object with flashing amber lights descend toward Shag Harbour, Nova Scotia, at an estimated 45-degree angle. Believing an aircraft might have crashed, authorities began a search; witnesses reported yellow foam on the water, but no wreckage was found. Canadian military records document an underwater search that did not identify the object. Later accounts claim it travelled about 25 miles underwater toward Shelburne, where the Navy searched, and then surfaced and flew away. Those details have not been independently established. Canadian authorities recorded the case as unidentified; no definitive explanation has been confirmed.",
     source: "Royal Canadian Mounted Police (RCMP) Incident Log",
     // image: "images/incidents/SHAG HARBOUR INCIDENT.jpg",
     images: ["images/incidents/SHAG HARBOUR INCIDENT.jpg"]
@@ -140,7 +140,7 @@ const INCIDENTS = [
     status: "CLASSIFIED",
     category: "CLASSIFIED",
     type: "METALLIC SPHERE / MID-AIR COLLISION",
-    description: "Later UFO accounts allege that on August 25, 1974, U.S. air-defense radar tracked an unknown object moving toward the Texas border before it changed course and collided with a civilian Cessna near Coyame, Chihuahua. The same accounts claim Mexican recovery teams found the aircraft and a metallic object, and that U.S. personnel crossed the border and seized them. These details rely on unverified reports and alleged leaked documents; neither government has confirmed the event, and no physical evidence or reliable official record has substantiated the claimed collision or recovery.",
+    description: "Later UFO accounts allege that on August 25, 1974, U.S. air-defense radar tracked a fast-moving unknown object toward the Texas border before it changed course and collided with a civilian Cessna near Coyame, Chihuahua. The same accounts claim Mexican teams found the aircraft and a metallic, disc-shaped object, and that U.S. personnel crossed the border, intercepted the recovery convoy, and seized the craft and the pilots' bodies. These details rely on unverified reports and alleged leaked documents; neither government has confirmed the event, and no physical evidence or reliable official record has substantiated the claimed collision or recovery.",
     source: "US Air Defense Radar Logs & Cross-Border Reports",
     // image: "images/incidents/COYAME UFO INCIDENT.jpg",
     images: ["images/incidents/COYAME UFO INCIDENT.jpg"]
@@ -174,7 +174,7 @@ const INCIDENTS = [
     status: "UNRESOLVED",
     category: "UNRESOLVED",
     type: "PULSATING ORBS / RADAR TARGET",
-    description: "On December 21, 1978, crew aboard a Safe Air cargo aircraft reported bright, erratic lights near Kaikoura, New Zealand, and unusual radar returns were reported by air-traffic controllers. On December 31, a television crew aboard another flight filmed lights near the aircraft. Proposed explanations have included squid-fishing boat lights, Venus, meteors, and atmospheric or optical effects. Investigators and commentators disagreed about what explained the different observations, and no single explanation has been established for every report.",
+    description: "On December 21, 1978, crew aboard a Safe Air cargo aircraft reported bright, erratic lights near Kaikoura, New Zealand, while unusual radar returns were reported by air-traffic controllers. On December 31, a television crew aboard another cargo flight filmed a glowing light that appeared to move alongside the aircraft. Proposed explanations have included squid-fishing boat lamps, Venus, meteors, and atmospheric or optical effects such as light refracted through temperature-inversion layers. These explanations may account for some observations, but investigators and commentators disagreed and no single explanation has been established for every report.",
     source: "Wellington Air Traffic Control Radar & Filmed Footage",
     // image: "images/incidents/KAIKOURA LIGHTS.jpg",
     images: ["images/incidents/KAIKOURA LIGHTS.jpg"]
@@ -208,7 +208,7 @@ const INCIDENTS = [
     status: "UNRESOLVED",
     category: "UNRESOLVED",
     type: "LARGE BLACK TRIANGLE",
-    description: "On the night of November 29, 1989, around 140 reports from Eupen and nearby areas in Belgium described a large, silent, low-flying triangular shape with bright lights. Reports continued through 1990, when Belgian Air Force F-16s were scrambled and obtained radar lock-ons during some encounters, but pilots did not make visual contact. Former Belgian Air Force officials said the investigation could not identify the reported phenomena; they also noted that weather-related interference may have contributed to some radar returns and that the evidence did not establish abnormal air activity. Suggested explanations have included misidentified aircraft or helicopters and atmospheric effects.",
+    description: "On the night of November 29, 1989, around 140 reports—including accounts from police officers—in Eupen and nearby areas of Belgium described a large, silent, low-flying triangular shape with bright corner lights and, in some reports, a pulsing red light. Sightings continued across Belgium into 1990, drawing thousands of reports. Belgian Air Force F-16s were scrambled in March 1990 and obtained radar lock-ons during some encounters, but pilots did not make visual contact. Former Belgian Air Force officials said investigators could not identify the reported phenomena; weather-related interference may have contributed to some radar returns, and the evidence did not establish abnormal air activity. Suggested explanations have included misidentified aircraft or helicopters and atmospheric effects.",
     source: "Belgian Air Force Radar Lock Records",
     // image: "images/incidents/BELGIAN UFO WAVE.jpg",
     images: ["images/incidents/BELGIAN UFO WAVE.jpg"]
