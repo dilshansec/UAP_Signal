@@ -78,7 +78,7 @@ const EDITS_INCIDENT_LOG = [
     status: "UNRESOLVED",
     category: "UNRESOLVED",
     type: "LARGE METALLIC SPHERE",
-    description: "Capt. Thomas Mantell died pursuing a massive metallic object in his P-51 Mustang after Air National Guard towers spotted it. The Air Force later suggested he chased a classified Skyhook balloon and blacked out from altitude.",
+    description: "On January 7, 1948, 25-year-old Kentucky Air National Guard pilot Captain Thomas F. Mantell Jr. died in a plane crash near Franklin, Kentucky, while pursuing a large metallic unidentified flying object spotted over Fort Knox. Flying an F-51D Mustang without supplemental oxygen, Mantell continued climbing past 22,500 feet after his wingmen turned back. He likely lost consciousness from oxygen deprivation before his aircraft spiraled out of control and broke apart mid-air. The incident prompted widespread media speculation about flying saucers; U.S. Air Force investigators later concluded he had likely pursued a classified U.S. Navy Skyhook weather balloon.",
     source: "Kentucky Air National Guard Records",
     image: "images/incidents/MANTELL UFO INCIDENT.jpg",
     images: ["images/incidents/MANTELL UFO INCIDENT.jpg"]
