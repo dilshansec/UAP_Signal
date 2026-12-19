@@ -1299,20 +1299,6 @@ body {
   font-size: 9px;
 }
 
-.footer-intro-preview {
-  color: var(--text-cyan);
-  font-size: 10px;
-  letter-spacing: 0.8px;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.footer-intro-preview:hover,
-.footer-intro-preview:focus-visible {
-  color: #fff;
-  text-shadow: 0 0 7px rgba(0, 229, 255, 0.65);
-}
-
 .zoom-controls {
   position: absolute;
   top: 10px;
@@ -2456,5 +2442,196 @@ body {
 
   .mobile-warning .restricted-card {
     padding: 20px 20px 18px;
+  }
+}
+
+
+/* Map Section CRT Glitch Overlay */
+.crt-spawn-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 40;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* CRT Screen Radial Flash on initial ignition */
+.crt-screen-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 229, 255, 0.45) 0%, rgba(0, 229, 255, 0.1) 55%, transparent 75%);
+  opacity: 0;
+  animation: crtFlashPulse 0.36s ease-out forwards;
+}
+
+/* CRT Analog Scanlines Layer */
+.crt-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.55) 0px,
+    rgba(0, 0, 0, 0.55) 2px,
+    transparent 2px,
+    transparent 4px
+  );
+  opacity: 0.7;
+  animation: crtScanlineFade 0.7s ease-out forwards;
+}
+
+/* Center Horizontal Igniter Spark (Snappy center line strike before split) */
+.crt-center-spark {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 4px;
+  transform: translateY(-50%) scaleX(0);
+  background: #ffffff;
+  box-shadow: 0 0 16px #ffffff,
+              0 0 35px #00e5ff,
+              0 0 75px #00e5ff,
+              0 0 130px rgba(0, 229, 255, 0.95);
+  transform-origin: center;
+  animation: crtSparkIgnite 0.14s cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
+}
+
+/* ── Top Shutter (Closes top half, sweeps UPWARD from center) ── */
+.crt-shutter-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: #03060c;
+  transform: translateY(0);
+  animation: crtShutterUp 0.54s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards;
+  will-change: transform;
+}
+
+/* Bright Line 1: Sits on the bottom edge of top shutter, races UP */
+.crt-beam-top {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #ffffff;
+  box-shadow: 0 0 14px #ffffff,
+              0 0 30px #00e5ff,
+              0 0 60px #00e5ff,
+              0 0 100px rgba(0, 229, 255, 0.95),
+              0 2px 25px rgba(0, 229, 255, 0.85);
+  filter: brightness(2);
+}
+
+/* ── Bottom Shutter (Closes bottom half, sweeps DOWNWARD from center) ── */
+.crt-shutter-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: #03060c;
+  transform: translateY(0);
+  animation: crtShutterDown 0.54s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards;
+  will-change: transform;
+}
+
+/* Bright Line 2: Sits on the top edge of bottom shutter, races DOWN */
+.crt-beam-bottom {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #ffffff;
+  box-shadow: 0 0 14px #ffffff,
+              0 0 30px #00e5ff,
+              0 0 60px #00e5ff,
+              0 0 100px rgba(0, 229, 255, 0.95),
+              0 -2px 25px rgba(0, 229, 255, 0.85);
+  filter: brightness(2);
+}
+
+/* Subtle Old TV Analog Screen Jitter strictly on the World Map SVG */
+.map-area.map-spawning #world-map {
+  animation: crtScreenGlitch 0.62s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  will-change: transform, filter;
+}
+
+/* ── Keyframe Animations for Old TV CRT Glitch ── */
+@keyframes crtSparkIgnite {
+  0% {
+    transform: translateY(-50%) scaleX(0);
+    opacity: 0.3;
+  }
+  60% {
+    transform: translateY(-50%) scaleX(1);
+    opacity: 1;
+    filter: brightness(2.2);
+  }
+  100% {
+    transform: translateY(-50%) scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes crtShutterUp {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes crtShutterDown {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes crtFlashPulse {
+  0% { opacity: 0; }
+  25% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+
+@keyframes crtScanlineFade {
+  0% { opacity: 0.75; }
+  75% { opacity: 0.4; }
+  100% { opacity: 0; }
+}
+
+@keyframes crtScreenGlitch {
+  0% {
+    transform: scale(0.985);
+    filter: brightness(1.7) contrast(1.25);
+  }
+  18% {
+    transform: scale(0.99) translateX(-4px) skewX(0.4deg);
+    filter: brightness(1.4) contrast(1.15);
+  }
+  38% {
+    transform: scale(0.995) translateX(3px) skewX(-0.3deg);
+    filter: brightness(1.25) contrast(1.1);
+  }
+  62% {
+    transform: scale(1) translateX(-1.5px);
+    filter: brightness(1.1) contrast(1.05);
+  }
+  82% {
+    transform: scale(1) translateX(1px);
+    filter: brightness(1.04);
+  }
+  100% {
+    transform: scale(1) translateX(0);
+    filter: brightness(1) contrast(1);
   }
 }

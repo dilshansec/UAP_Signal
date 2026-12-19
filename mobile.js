@@ -262,7 +262,7 @@
     if (map.querySelector('.country')) {
       play();
     } else {
-      // Wait for the atlas if sign-in finishes before the geographic data loads.
+      // Wait for the atlas if startup finishes before the geographic data loads.
       const observer = new MutationObserver(() => {
         if (!map.querySelector('.country')) return;
         observer.disconnect();
@@ -346,7 +346,6 @@
     const map = document.getElementById('map-area');
     const tooltip = document.getElementById('map-tooltip');
     if (viewport.matches) {
-      document.body.classList.remove('entry-active');
       initialize();
       // Keep the shared incident card in the page flow below the mobile map.
       if (map && tooltip) map.after(tooltip);

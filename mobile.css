@@ -3,12 +3,11 @@
 .mobile-only { display: none; }
 @media (max-width: 800px) {
   /* Apply before mobile.js runs so legacy loading screens cannot flash. */
-  #entry-overlay,
   #loading-overlay:not(.map-load-error) { display: none !important; }
   .mobile-enabled .map-compass { display: none; }
   html.mobile-enabled { background: #020a10; scroll-padding-top: 88px; }
   html.mobile-enabled body { display: block; width: 100%; height: auto !important; min-height: 100dvh; overflow: auto !important; background: radial-gradient(ellipse at top, #07202c 0, #020a10 55%); padding: 0 10px calc(66px + env(safe-area-inset-bottom)); }
-  .mobile-enabled #mobile-warning, .mobile-enabled #entry-overlay,
+  .mobile-enabled #mobile-warning,
   .mobile-enabled .topbar, .mobile-enabled .secondary-bar, .mobile-enabled .bottombar,
   .mobile-enabled .left-panel, .mobile-enabled .right-gallery-panel { display: none !important; }
   .mobile-enabled body .main { display: flex; flex-direction: column; gap: 9px; overflow: visible; opacity: 1; filter: none; transform: none; pointer-events: auto !important; user-select: auto !important; }

@@ -17,132 +17,10 @@
   
   <!-- Stylesheet -->
   <link rel="stylesheet" href="style.css">
-  
-  <!-- Cinematic Entry Stylesheet -->
-  <link rel="stylesheet" href="entry.css">
   <!-- Optional mobile layout: remove this link and the mobile.js script to disable. -->
   <link rel="stylesheet" href="mobile.css">
 </head>
 <body>
-  <!-- =========================================================================
-       UNKNOWN SIGNAL - CINEMATIC ENTRY / ACCESS RESTRICTED OVERLAY
-       ========================================================================= -->
-  <div id="entry-overlay" class="entry-overlay" role="dialog" aria-modal="true" aria-label="Security Access Clearance" tabindex="0" hidden>
-    <!-- Blurred Background Image Layer (User Uploaded Dashboard) -->
-    <div class="entry-bg-image"></div>
-    
-    <!-- Dark Classified Atmosphere Backdrop -->
-    <div class="entry-backdrop"></div>
-    <div class="entry-scanlines"></div>
-    <div class="entry-sweep"></div>
-
-    <!-- Hazard Caution Tape Barrier Strips -->
-    <div class="hazard-tape tape-1">
-      <div class="tape-track">
-        <span>ACCESS RESTRICTED</span>
-        <span>ACCESS RESTRICTED</span>
-        <span>ACCESS RESTRICTED</span>
-        <span>ACCESS RESTRICTED</span>
-        <span>ACCESS RESTRICTED</span>
-        <span>ACCESS RESTRICTED</span>
-        <span>ACCESS RESTRICTED</span>
-        <span>ACCESS RESTRICTED</span>
-      </div>
-    </div>
-
-    <div class="hazard-tape tape-2">
-      <div class="tape-track">
-        <span>ACCESS RESTRICTED</span>
-        <span>ACCESS RESTRICTED</span>
-        <span>ACCESS RESTRICTED</span>
-        <span>ACCESS RESTRICTED</span>
-        <span>ACCESS RESTRICTED</span>
-        <span>ACCESS RESTRICTED</span>
-        <span>ACCESS RESTRICTED</span>
-        <span>ACCESS RESTRICTED</span>
-      </div>
-    </div>
-
-    <div class="hazard-tape tape-3">
-      <div class="tape-track">
-        <span>ACCESS RESTRICTED</span>
-        <span>ACCESS RESTRICTED</span>
-        <span>ACCESS RESTRICTED</span>
-        <span>ACCESS RESTRICTED</span>
-        <span>ACCESS RESTRICTED</span>
-        <span>ACCESS RESTRICTED</span>
-        <span>ACCESS RESTRICTED</span>
-        <span>ACCESS RESTRICTED</span>
-      </div>
-    </div>
-
-    <div class="hazard-tape tape-4">
-      <div class="tape-track">
-        <span>ACCESS RESTRICTED</span>
-        <span>ACCESS RESTRICTED</span>
-        <span>ACCESS RESTRICTED</span>
-        <span>ACCESS RESTRICTED</span>
-        <span>ACCESS RESTRICTED</span>
-        <span>ACCESS RESTRICTED</span>
-        <span>ACCESS RESTRICTED</span>
-        <span>ACCESS RESTRICTED</span>
-      </div>
-    </div>
-
-    <!-- Central Classified Security Access Card -->
-    <div class="restricted-card" id="restricted-card">
-      <div class="card-tech-header">
-        <span class="tech-id">UNKNOWN SIGNAL // PROTOCOL 9-X</span>
-        <span class="tech-badge">LVL-7 AUTHORIZATION</span>
-      </div>
-
-      <div class="restriction-icon" id="restriction-icon">
-        <div class="icon-circle">
-          <span class="icon-bar"></span>
-          <span class="icon-check">✓</span>
-        </div>
-      </div>
-
-      <h1 class="card-heading" id="card-heading">ACCESS RESTRICTED</h1>
-
-      <!-- Real Authentication Credentials Form -->
-      <form class="auth-form" id="auth-form" onsubmit="return false;" autocomplete="off">
-        <div class="auth-field-group">
-          <label class="auth-label" for="auth-username">USERNAME</label>
-          <div class="auth-input-wrap">
-            <span class="auth-prefix">&gt;</span>
-            <input type="text" id="auth-username" class="auth-input" placeholder="ENTER OPERATOR ID" autocomplete="off" spellcheck="false" maxlength="32">
-          </div>
-        </div>
-
-        <div class="auth-field-group">
-          <label class="auth-label" for="auth-password">PASSWORD</label>
-          <div class="auth-input-wrap">
-            <span class="auth-prefix">&gt;</span>
-            <input type="password" id="auth-password" class="auth-input" placeholder="ENTER ACCESS KEY" autocomplete="off" spellcheck="false" maxlength="32">
-          </div>
-        </div>
-
-        <button type="submit" class="btn-authenticate" id="btn-authenticate">
-          <span class="auth-btn-text" id="auth-btn-text">[ AUTHENTICATE ]</span>
-        </button>
-      </form>
-
-      <!-- Authentication Real-Time Terminal -->
-      <div class="card-terminal" id="card-terminal">
-        <div class="terminal-line" id="terminal-status">&gt; CLICK ANYWHERE TO AUTHENTICATE</div>
-      </div>
-
-      <div class="card-tech-footer">
-        <span>SYSTEM SECURITY PROTOCOL</span>
-        <span>CLEARANCE LEVEL 7</span>
-      </div>
-    </div>
-
-    <!-- Technical Skip Option -->
-    <button class="skip-entry" id="skip-entry" title="Skip Intro">SKIP //</button>
-  </div>
-
   <!-- =========================================================================
        TOP NAVIGATION HIERARCHY (LEVEL 1 & LEVEL 2)
        ========================================================================= -->
@@ -450,7 +328,6 @@
     <div class="footer-right">
       <span class="footer-dots-line">&bull; &bull; &bull; ──────</span>
       <span class="footer-motto">TRUTH AWAITS</span>
-      <a class="footer-intro-preview" href="?intro=1">REPLAY INTRO</a>
     </div>
   </footer>
 
@@ -472,9 +349,7 @@
 
   <!-- Application Engine Script -->
   <script src="app.js"></script>
-
-  <!-- Interactive Cinematic Entry Controller -->
-  <script src="entry.js"></script>
+  <script src="map-arrival.js"></script>
   <!-- Optional mobile layout (all mobile behavior lives in this file). -->
   <script src="mobile.js" defer></script>
 
