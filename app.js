@@ -87,7 +87,7 @@ const rawIncidents = (typeof EDITS_INCIDENT_LOG !== 'undefined' && Array.isArray
 const VALID_INCIDENTS = validateIncidents(rawIncidents);
 let filteredIncidents = [...VALID_INCIDENTS];
 let selectedIncidentId = null;
-let connectionsVisible = true;
+let connectionsVisible = false;
 let currentZoom = 1;
 
 // Status color mapping helper
