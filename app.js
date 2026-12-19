@@ -238,7 +238,6 @@ function loadMapData() {
       document.getElementById('loading-overlay').style.opacity = '0';
       setTimeout(() => {
         document.getElementById('loading-overlay').style.display = 'none';
-        window.dispatchEvent(new Event('uap-map-ready'));
       }, 400);
 
       // Ocean Background Sphere
@@ -308,6 +307,7 @@ function loadMapData() {
       g.append('g').attr('class', 'markers-layer');
 
       renderMarkers();
+      window.dispatchEvent(new Event('uap-map-ready'));
     })
     .catch(err => {
       console.error("[UAP MONITOR] Failed to load world map atlas:", err);
