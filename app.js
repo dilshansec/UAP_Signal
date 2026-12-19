@@ -238,6 +238,7 @@ function loadMapData() {
       document.getElementById('loading-overlay').style.opacity = '0';
       setTimeout(() => {
         document.getElementById('loading-overlay').style.display = 'none';
+        window.dispatchEvent(new Event('uap-map-ready'));
       }, 400);
 
       // Ocean Background Sphere

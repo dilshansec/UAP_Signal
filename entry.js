@@ -52,8 +52,10 @@
    *  - "always"     : Plays on every page load and refresh (Default)
    *  - "session"    : Plays once per browser session (uses sessionStorage)
    *  - "firstVisit" : Plays only on very first visit (uses localStorage)
+   *  - "preview"    : Direct map startup; use ?intro=1 to preview the intro
    */
-  const ENTRY_MODE = "always";
+  const ENTRY_MODE = "preview";
+  let mapSpawnSoundPending = false;
 
   // Post-grant animation timing (in milliseconds)
   const TIMING = {
@@ -175,6 +177,10 @@
     const unlockEvents = ["pointerdown", "mousedown", "keydown", "touchstart"];
     const unlockAudioHandler = function () {
       getAudioContext();
+      if (mapSpawnSoundPending) {
+        mapSpawnSoundPending = false;
+        playCrtTvSpawnSound();
+      }
       unlockEvents.forEach(evt => window.removeEventListener(evt, unlockAudioHandler));
     };
     unlockEvents.forEach(evt => window.addEventListener(evt, unlockAudioHandler, { passive: true }));
@@ -577,7 +583,7 @@
   const playTelemetryLockSound = playCrtTvSpawnSound;
 
   // 7. Old TV CRT Glitch Vertical Aperture & 2 Bright Beam Controller
-  function triggerCrtTvSpawnEffect() {
+  function triggerCrtTvSpawnEffect(playSound = true) {
     removeCrtTvSpawnEffect();
 
     const crtOverlay = document.createElement('div');
@@ -605,7 +611,7 @@
       document.body.classList.add('site-spawning');
     }
 
-    playCrtTvSpawnSound();
+    if (playSound) playCrtTvSpawnSound();
 
     // Auto-remove overlay and restore clean default DOM after 740ms
     addTimeout(function () {
@@ -620,6 +626,17 @@
     if (mapArea) mapArea.classList.remove('map-spawning');
     document.body.classList.remove('site-spawning');
   }
+
+  window.addEventListener("uap-map-ready", function () {
+    if (ENTRY_MODE !== "preview" || new URLSearchParams(window.location.search).get("intro") === "1") return;
+    if (ENABLE_SITE_SPAWN_EFFECT) triggerCrtTvSpawnEffect(false);
+    const ctx = getAudioContext();
+    if (ctx && ctx.state === "running") {
+      playCrtTvSpawnSound();
+    } else {
+      mapSpawnSoundPending = true;
+    }
+  }, { once: true });
 
   // =========================================================================
   // 4. AUDIO CONTROLLERS (VOICE RECORD REMOVED - PROCEDURAL SFX ONLY)
@@ -746,37 +763,30 @@
   // 6. INITIALIZATION & MODE CHECK
   // =========================================================================
   function initEntry() {
-    if (window.innerWidth <= 800) {
-      const overlay = document.getElementById("entry-overlay");
-      if (overlay) overlay.style.display = "none";
+    const overlay = document.getElementById("entry-overlay");
+    if (!overlay) return;
+
+    let shouldShowIntro = ENTRY_MODE === "always";
+    if (ENTRY_MODE === "session") {
+      try { shouldShowIntro = sessionStorage.getItem("us_entered") !== "true"; } catch (e) { shouldShowIntro = true; }
+    } else if (ENTRY_MODE === "firstVisit") {
+      try { shouldShowIntro = localStorage.getItem("us_entered") !== "true"; } catch (e) { shouldShowIntro = true; }
+    } else if (ENTRY_MODE === "preview") {
+      shouldShowIntro = new URLSearchParams(window.location.search).get("intro") === "1";
+    }
+
+    if (!shouldShowIntro || window.innerWidth <= 800) {
+      bypassEntry(overlay);
       return;
     }
 
-    const overlay = document.getElementById("entry-overlay");
-    if (!overlay) return;
+    overlay.hidden = false;
+    document.body.classList.add("entry-active");
 
     // Initialize voice audio
     initVoiceAudio();
 
-    // Check entry mode bypass
-    if (ENTRY_MODE === "session") {
-      try {
-        if (sessionStorage.getItem("us_entered") === "true") {
-          bypassEntry(overlay);
-          return;
-        }
-      } catch (e) {}
-    } else if (ENTRY_MODE === "firstVisit") {
-      try {
-        if (localStorage.getItem("us_entered") === "true") {
-          bypassEntry(overlay);
-          return;
-        }
-      } catch (e) {}
-    }
-
     // Set initial active state: site blurred, scroll locked
-    document.body.classList.add("entry-active");
 
     const userInput = document.getElementById("auth-username");
     const passInput = document.getElementById("auth-password");

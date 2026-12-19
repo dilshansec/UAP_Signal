@@ -52,6 +52,10 @@ body.entry-active .bottombar {
   transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.entry-overlay[hidden] {
+  display: none !important;
+}
+
 .entry-overlay.fade-out {
   opacity: 0 !important;
   pointer-events: none !important;
