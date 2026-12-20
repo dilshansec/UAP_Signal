@@ -2,6 +2,11 @@
    UAP World Monitor - Application Engine
    ========================================================================== */
 
+console.log(
+  '%c[ INCOMING ALIEN TRANSMISSION ]\nSecret link: https://github.com/dilshansec/UAP_Signal',
+  'color:#39ff14;font-weight:700;font-family:monospace;text-shadow:0 0 8px #39ff14;'
+);
+
 // ── 1. DATA VALIDATION & SANITIZATION ─────────────────────────────────────
 function validateIncidents(data) {
   if (!Array.isArray(data)) {
