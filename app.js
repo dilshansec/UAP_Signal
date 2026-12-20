@@ -1640,6 +1640,39 @@ if (incidentModal) {
   });
 }
 
+function openStartupCard() {
+  const modal = document.getElementById('startup-modal');
+  if (!modal || document.getElementById('incident-modal')?.classList.contains('open')) return;
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  modal.querySelector('#startup-card-close')?.focus();
+}
+
+function closeStartupCard() {
+  const modal = document.getElementById('startup-modal');
+  if (!modal) return;
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+}
+
+const startupModal = document.getElementById('startup-modal');
+const startupClose = document.getElementById('startup-card-close');
+if (startupClose) startupClose.addEventListener('click', closeStartupCard);
+if (startupModal) {
+  startupModal.addEventListener('click', event => {
+    if (event.target === startupModal) closeStartupCard();
+  });
+}
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeStartupCard();
+});
+
+const scheduleStartupCard = () => window.setTimeout(openStartupCard, 4000);
+if (document.readyState === 'complete') {
+  scheduleStartupCard();
+} else {
+  window.addEventListener('load', scheduleStartupCard, { once: true });
+}
 // ── 11. APPLICATION INITIALIZATION ─────────────────────────────────────────
 renderIncidentList();
 initCarousel();

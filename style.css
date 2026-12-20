@@ -2635,3 +2635,21 @@ body {
     filter: brightness(1) contrast(1);
   }
 }
+
+/* Delayed startup card uses the incident detail modal shell. */
+.startup-card-placeholder {
+  min-height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed #1c5b71;
+  background: radial-gradient(ellipse at center, #0b2634 0%, #060b12 72%);
+  color: #3adfff;
+  font: 700 13px/1.8 'Courier New', monospace;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.startup-card-grid {
+  min-height: 240px;
+}
