@@ -2643,8 +2643,20 @@ body {
 }
 
 .startup-card-box .modal-title-tactical {
+  color: #ff8a33;
   font-size: 18px;
   letter-spacing: 2px;
+}
+
+.startup-card-box .modal-close-tactical {
+  color: #ff4040;
+  border-color: #7a2630;
+  background: #1a0d12;
+}
+
+.startup-card-box .modal-close-tactical:hover {
+  color: #ff6b6b;
+  border-color: #ff4040;
 }
 
 .startup-card-grid {
@@ -2657,6 +2669,14 @@ body {
   color: #d5e7f0;
   font-size: clamp(18px, 1.65vw, 21px);
   line-height: 1.75;
+}
+
+.startup-notice-copy p {
+  margin: 0;
+}
+
+.startup-notice-copy p + p {
+  margin-top: 1em;
 }
 
 @media (max-width: 600px) {
