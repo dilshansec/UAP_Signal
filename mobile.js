@@ -30,7 +30,7 @@
     header.className = 'mobile-header mobile-only';
     header.innerHTML = `<button class="mobile-menu-button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu">${icon('menu')}</button>
       <div class="mobile-brand"><h1 data-text="UNKNOWN-SIGNAL">UNKNOWN-SIGNAL</h1><p>GLOBAL INCIDENT MONITORING</p></div>
-      <div class="mobile-system"><span><i></i> SYSTEM ONLINE</span><time></time></div>
+      <div class="mobile-system"><time></time></div>
       <nav id="mobile-menu" hidden aria-label="Mobile menu"><button data-target="map-area">Global map</button><button data-target="mobile-incidents">Incident log</button><button data-target="mobile-gallery">Gallery media</button></nav>`;
     document.body.prepend(header);
     const menu = header.querySelector('nav');
