@@ -3,8 +3,8 @@
    ========================================================================== */
 
 console.log(
-  '%c[ INCOMING ALIEN TRANSMISSION ]\nSecret link: https://github.com/dilshansec/UAP_Signal',
-  'color:#39ff14;font-weight:700;font-family:monospace;text-shadow:0 0 8px #39ff14;'
+  '%c     .     *     .\n   __|__   INCOMING ALIEN TRANSMISSION\n  /_____\\  Signal source: UNKNOWN\n   /   \\   Secret link: https://github.com/dilshansec/UAP_Signal',
+  'color:#39ff14;font-weight:700;font-family:monospace;line-height:1.5;text-shadow:0 0 8px #39ff14;'
 );
 
 // ── 1. DATA VALIDATION & SANITIZATION ─────────────────────────────────────
