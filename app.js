@@ -1642,7 +1642,7 @@ if (incidentModal) {
 
 function openStartupCard() {
   const modal = document.getElementById('startup-modal');
-  if (!modal || document.getElementById('incident-modal')?.classList.contains('open')) return;
+  if (!modal) return;
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
   modal.querySelector('#startup-card-close')?.focus();

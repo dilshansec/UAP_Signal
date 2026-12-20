@@ -2637,6 +2637,10 @@ body {
 }
 
 /* Large, readable archive notice in the incident detail modal style. */
+.startup-modal {
+  z-index: 60;
+}
+
 .startup-card-box {
   width: min(900px, 94vw);
   padding: clamp(24px, 4vw, 42px);
