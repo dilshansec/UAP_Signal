@@ -559,11 +559,16 @@ function positionTooltip(inc, isPinned = false) {
 
     tooltip.innerHTML = `
       <img src="${imgPath}" class="map-tooltip-img" alt="${inc.name}" onerror="this.onerror=null; this.src='images/gallery/3994c5d06c599e8194152b7bd10fd7bc.jpg'">
+      <button type="button" class="map-tooltip-close" aria-label="Close incident card">×</button>
       <div style="font-family: 'Rajdhani', sans-serif; font-size: 13px; font-weight: 700; color: #ff6b1a; line-height: 1.2;">${inc.name}</div>
       <div style="color: #a0c8d8; font-size: 11px; margin-top: 3px; font-weight: 500;">${inc.location}</div>
       <div style="color: ${color}; font-size: 10px; font-weight: 600; margin-top: 4px; letter-spacing: 0.5px;">STATUS: ${inc.status} (${inc.date})</div>
       <button class="btn-see-more" onclick="openIncidentModal('${inc.id}')">SEE MORE</button>
     `;
+    tooltip.querySelector('.map-tooltip-close').addEventListener('click', event => {
+      event.stopPropagation();
+      closeMapTooltip();
+    });
     tooltip.setAttribute('data-incident-id', inc.id);
   }
 
@@ -605,6 +610,19 @@ function hideHoverTooltip() {
       tooltip.removeAttribute('data-incident-id');
     }
   }
+}
+
+function closeMapTooltip() {
+  selectedIncidentId = null;
+  currentHoveredIncId = null;
+  const tooltip = document.getElementById('map-tooltip');
+  if (tooltip) {
+    tooltip.style.display = 'none';
+    tooltip.classList.remove('pinned');
+    tooltip.removeAttribute('data-incident-id');
+  }
+  renderIncidentList();
+  renderMarkers();
 }
 
 function updateSelectedTooltip() {

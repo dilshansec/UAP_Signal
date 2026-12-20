@@ -1188,6 +1188,29 @@ body {
   border-radius: 2px;
 }
 
+.map-tooltip-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 2;
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(255, 64, 64, 0.8);
+  border-radius: 3px;
+  background: rgba(6, 12, 20, 0.92);
+  color: #ff5b5b;
+  font: 700 19px/1 'Rajdhani', sans-serif;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.map-tooltip-close:hover,
+.map-tooltip-close:focus-visible {
+  color: #fff;
+  background: #a8212b;
+  outline: none;
+}
+
 .btn-see-more {
   margin-top: 8px;
   width: 100%;
