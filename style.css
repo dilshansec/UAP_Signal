@@ -2636,20 +2636,40 @@ body {
   }
 }
 
-/* Delayed startup card uses the incident detail modal shell. */
-.startup-card-placeholder {
-  min-height: 240px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px dashed #1c5b71;
-  background: radial-gradient(ellipse at center, #0b2634 0%, #060b12 72%);
-  color: #3adfff;
-  font: 700 13px/1.8 'Courier New', monospace;
+/* Large, readable archive notice in the incident detail modal style. */
+.startup-card-box {
+  width: min(900px, 94vw);
+  padding: clamp(24px, 4vw, 42px);
+}
+
+.startup-card-box .modal-title-tactical {
+  font-size: 18px;
   letter-spacing: 2px;
-  text-align: center;
 }
 
 .startup-card-grid {
-  min-height: 240px;
+  display: block;
+}
+
+.startup-notice-copy {
+  max-width: 64ch;
+  margin: 0 auto;
+  color: #d5e7f0;
+  font-size: clamp(18px, 1.65vw, 21px);
+  line-height: 1.75;
+}
+
+@media (max-width: 600px) {
+  .startup-card-box {
+    padding: 22px 18px;
+  }
+
+  .startup-card-box .modal-title-tactical {
+    font-size: 15px;
+  }
+
+  .startup-notice-copy {
+    font-size: 17px;
+    line-height: 1.65;
+  }
 }
