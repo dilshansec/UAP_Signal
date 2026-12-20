@@ -1189,12 +1189,9 @@ body {
 }
 
 .map-tooltip-close {
-  position: absolute;
-  top: 12px;
-  right: 14px;
-  z-index: 2;
-  width: 26px;
-  height: 26px;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 31px;
   border: 1px solid rgba(255, 64, 64, 0.8);
   border-radius: 3px;
   background: rgba(6, 12, 20, 0.92);
@@ -1212,8 +1209,8 @@ body {
 }
 
 .btn-see-more {
-  margin-top: 8px;
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   background: var(--accent-orange);
   color: #06090e;
   border: none;
@@ -1225,6 +1222,13 @@ body {
   cursor: pointer;
   border-radius: 3px;
   transition: background 0.2s;
+}
+
+.tooltip-action-row {
+  display: flex;
+  align-items: stretch;
+  gap: 7px;
+  margin-top: 8px;
 }
 
 .btn-see-more:hover {
