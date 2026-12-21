@@ -844,6 +844,7 @@ body {
 }
 .gallery-image-viewer.open { display: flex; }
 .gallery-viewer-figure {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(220px, 34%);
   align-items: end;
@@ -900,8 +901,8 @@ body {
   font-size: 12px;
 }
 .gallery-viewer-nav { top: 50%; font-size: 36px; line-height: 1; transform: translateY(-50%); }
-.gallery-viewer-prev { left: 1%; }
-.gallery-viewer-next { right: 1%; }
+.gallery-viewer-prev { left: 25vw; }
+.gallery-viewer-next { right: 43vw; }
 .gallery-viewer-close:hover, .gallery-viewer-nav:hover { color: #00e5ff; }
 @media (max-width: 700px) {
   .gallery-image-viewer { padding: 72px 42px 22px; }
