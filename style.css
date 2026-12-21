@@ -2145,6 +2145,13 @@ body {
   font-family: 'Inter', sans-serif;
 }
 
+.incident-modal:not(.startup-modal) .modal-desc-tactical {
+  color: #e0e4e6;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
 .btn-download-image {
   background: transparent;
   border: 1px solid #1e3d54;
@@ -2178,11 +2185,21 @@ body {
   font-size: 11px;
 }
 
+.incident-modal:not(.startup-modal) .meta-table-tactical {
+  color: #d5d9db;
+  font-size: 11px;
+}
+
 .meta-row-tactical {
   display: flex;
   justify-content: space-between;
   border-bottom: 1px dashed #122434;
   padding-bottom: 5px;
+}
+
+.incident-modal:not(.startup-modal) .meta-row-tactical {
+  border-bottom: 1px solid #343a3e;
+  padding: 6px 3px 7px;
 }
 
 .meta-label-tactical {
@@ -2191,9 +2208,17 @@ body {
   letter-spacing: 0.5px;
 }
 
+.incident-modal:not(.startup-modal) .meta-label-tactical {
+  color: #aeb5b8;
+}
+
 .meta-val-tactical {
   color: #a8dcf0;
   text-align: right;
+}
+
+.incident-modal:not(.startup-modal) .meta-val-tactical {
+  color: #e0e4e6;
 }
 
 .modal-img-container {
