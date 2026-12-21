@@ -279,6 +279,17 @@ SIGNAL ORIGIN: UNKNOWN / UNVERIFIED
     </div>
   </footer>
   <!-- ===== DELAYED ARCHIVE NOTICE ===== -->
+  <!-- ===== GALLERY MEDIA // FULL-SCREEN ARCHIVE VIEWER ===== -->
+  <div id="gallery-image-viewer" class="gallery-image-viewer" role="dialog" aria-modal="true" aria-label="Gallery image viewer" aria-hidden="true">
+    <button class="gallery-viewer-close" id="gallery-viewer-close" aria-label="Close image viewer">CLOSE</button>
+    <button class="gallery-viewer-nav gallery-viewer-prev" id="gallery-viewer-prev" aria-label="Previous image">‹</button>
+    <figure class="gallery-viewer-figure">
+      <div class="gallery-viewer-image-frame"><img id="gallery-viewer-image" alt=""></div>
+      <figcaption class="gallery-viewer-caption"><strong id="gallery-viewer-title"></strong><span id="gallery-viewer-description"></span></figcaption>
+    </figure>
+    <button class="gallery-viewer-nav gallery-viewer-next" id="gallery-viewer-next" aria-label="Next image">›</button>
+  </div>
+  <!-- ===== END GALLERY MEDIA VIEWER ===== -->
   <div id="startup-modal" class="incident-modal startup-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="startup-card-title">
     <div class="modal-box startup-card-box">
       <div class="modal-header-tactical">

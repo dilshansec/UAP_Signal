@@ -827,6 +827,89 @@ body {
   user-select: none;
 }
 
+/* Full-screen Gallery Media viewer follows the archive document layout. */
+.gallery-image-viewer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000005;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  padding: 50px 8vw 36px;
+  color: #b9c4ca;
+  background-color: #05090c;
+  background-image: repeating-linear-gradient(to bottom, rgba(125, 155, 170, .075) 0, rgba(125, 155, 170, .075) 1px, transparent 1px, transparent 5px);
+  font-family: 'Courier New', monospace;
+}
+.gallery-image-viewer.open { display: flex; }
+.gallery-viewer-figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 34%);
+  align-items: start;
+  gap: 18px;
+  width: min(920px, 100%);
+  max-height: 100%;
+  margin: 0;
+}
+.gallery-viewer-image-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: min(72vh, 740px);
+  padding: 8px;
+  background: #000;
+  border: 1px solid #202528;
+}
+.gallery-viewer-image-frame img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.gallery-viewer-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+  font-size: 11px;
+  line-height: 1.55;
+  text-align: right;
+  text-transform: uppercase;
+}
+.gallery-viewer-caption strong { color: #00d8f5; font-size: 12px; }
+.gallery-viewer-close, .gallery-viewer-nav {
+  position: fixed;
+  z-index: 1;
+  color: #d4d9dc;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-family: 'Courier New', monospace;
+}
+.gallery-viewer-close {
+  top: 15.5%;
+  right: 2.5%;
+  min-width: 66px;
+  height: 56px;
+  border-color: #00d8f5;
+  font-size: 12px;
+}
+.gallery-viewer-nav { top: 50%; font-size: 36px; line-height: 1; transform: translateY(-50%); }
+.gallery-viewer-prev { left: 1%; }
+.gallery-viewer-next { right: 1%; }
+.gallery-viewer-close:hover, .gallery-viewer-nav:hover { color: #00e5ff; }
+@media (max-width: 700px) {
+  .gallery-image-viewer { padding: 72px 42px 22px; }
+  .gallery-viewer-figure { display: flex; flex-direction: column; gap: 12px; }
+  .gallery-viewer-image-frame { width: 100%; height: min(65vh, 620px); }
+  .gallery-viewer-caption { width: 100%; padding: 0 4px; text-align: left; }
+  .gallery-viewer-close { top: 12px; right: 12px; height: 42px; }
+  .gallery-viewer-prev { left: 4px; }
+  .gallery-viewer-next { right: 4px; }
+}
+
 .right-gallery-panel .corner {
   border-color: var(--border-cyan);
   width: 12px;

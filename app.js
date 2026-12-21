@@ -919,6 +919,11 @@ function initCarousel() {
       <div class="carousel-item-side-bar"></div>
     `;
 
+    item.querySelector('.carousel-item-img')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openGalleryImage(index);
+    });
+
     item.addEventListener('click', (e) => {
       e.stopPropagation();
       if (galleryScrollIndex === index && itemData.id) {
@@ -934,6 +939,46 @@ function initCarousel() {
 
   updateCarouselLayout();
 }
+
+let galleryViewerIndex = 0;
+const galleryViewer = document.getElementById('gallery-image-viewer');
+
+function openGalleryImage(index) {
+  if (!galleryViewer || !GALLERY_DATA.length) return;
+  galleryViewerIndex = (index + GALLERY_DATA.length) % GALLERY_DATA.length;
+  const image = GALLERY_DATA[galleryViewerIndex];
+  const imageEl = document.getElementById('gallery-viewer-image');
+  imageEl.src = image.image;
+  imageEl.alt = image.title || image.name || 'UAP archive image';
+  document.getElementById('gallery-viewer-title').textContent = image.title || image.name || 'ARCHIVE IMAGE';
+  document.getElementById('gallery-viewer-description').textContent = image.description || `${image.location || 'ARCHIVE RECORD'}${image.date ? ` // ${image.date}` : ''}`;
+  galleryViewer.classList.add('open');
+  galleryViewer.setAttribute('aria-hidden', 'false');
+  document.getElementById('gallery-viewer-close')?.focus();
+}
+
+function closeGalleryImage() {
+  if (!galleryViewer) return;
+  galleryViewer.classList.remove('open');
+  galleryViewer.setAttribute('aria-hidden', 'true');
+}
+
+function stepGalleryImage(direction) {
+  openGalleryImage(galleryViewerIndex + direction);
+}
+
+document.getElementById('gallery-viewer-close')?.addEventListener('click', closeGalleryImage);
+document.getElementById('gallery-viewer-prev')?.addEventListener('click', () => stepGalleryImage(-1));
+document.getElementById('gallery-viewer-next')?.addEventListener('click', () => stepGalleryImage(1));
+galleryViewer?.addEventListener('click', (event) => {
+  if (event.target === galleryViewer) closeGalleryImage();
+});
+window.addEventListener('keydown', (event) => {
+  if (!galleryViewer?.classList.contains('open')) return;
+  if (event.key === 'Escape') closeGalleryImage();
+  if (event.key === 'ArrowLeft') stepGalleryImage(-1);
+  if (event.key === 'ArrowRight') stepGalleryImage(1);
+});
 
 function updateCarouselLayout() {
   const track = document.getElementById('carousel-track');
