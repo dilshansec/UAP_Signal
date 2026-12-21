@@ -893,7 +893,7 @@ body {
   right: 2.5%;
   min-width: 66px;
   height: 56px;
-  border-color: #00d8f5;
+  border: 0;
   font-size: 12px;
 }
 .gallery-viewer-nav { top: 50%; font-size: 36px; line-height: 1; transform: translateY(-50%); }
